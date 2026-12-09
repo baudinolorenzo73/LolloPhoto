@@ -92,7 +92,7 @@ class MainActivity : Activity() {
         parent.addView(text(t, 12f, secondary, true))
     }
     private fun buildUi() {
-        val root = ScrollView(this).apply { setBackgroundColor(midnight); fillViewport = true }
+        val root = ScrollView(this).apply { setBackgroundColor(midnight); setFillViewport(true) }
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(20, 25, 20, 35)
