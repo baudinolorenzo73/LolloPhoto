@@ -1,0 +1,17 @@
+LolloPhoto Android 0.1.0 — ZIP corretto per Pubblica 3.21.11
+
+Errore precedente: Gradle Wrapper incompleto.
+Risolto: presenti gradlew, gradlew.bat, gradle/wrapper/gradle-wrapper.jar e gradle-wrapper.properties.
+Wrapper JAR Gradle 8.11.1 SHA-256: 2db75c40782f5e8ba1fc278a5574bab070adccb2d21ca5a6e5ed840888448046
+Checksum verificato con i valori ufficiali Gradle.
+
+PROCEDURA:
+1. In Pubblica scegli "Seleziona progetto ZIP".
+2. Scegli questo ZIP corretto (non quello precedente).
+3. Modulo Android: app.
+4. "Prepara e apri anteprima" e verifica elenco dei file.
+5. Pubblica i file sul repository GitHub (ramo main).
+6. In GitHub -> Actions -> Compila LolloPhoto APK.
+7. Scarica artifact LolloPhoto-Android-debug-apk se la build riesce.
+
+Nota: è un progetto predisposto, NON un APK già compilato. La compilazione su GitHub non è ancora collaudata.

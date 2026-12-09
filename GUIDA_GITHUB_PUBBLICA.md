@@ -4,7 +4,7 @@ Questa è una variante del pacchetto Android v0.1.0, con **workflow di compilazi
 
 ## Pubblicazione tramite Pubblica
 
-1. Estrai questo ZIP: i file `settings.gradle.kts`, `build.gradle.kts`, `app/` e `.github/` devono trovarsi **nella radice del repository** (non in una sottocartella).
+1. In **Pubblica 3.21.11**, usa **Seleziona progetto ZIP** e indica direttamente il nuovo pacchetto `LolloPhoto_Android_v0.1.0_Pubblica_COMPATIBILE.zip`. Ora sono presenti `gradlew`, `gradlew.bat`, `gradle/wrapper/gradle-wrapper.jar` e `gradle/wrapper/gradle-wrapper.properties` nella radice; se pubblichi manualmente il repository, estrai lo ZIP mantenendo la struttura.
 2. In **Pubblica**, scegli la pubblicazione **dei file sorgenti su GitHub**, non la pubblicazione di un sito HTML/PWA. Carica anche la cartella nascosta `.github/workflows/`. Se Pubblica ignora le cartelle nascoste, inserisci manualmente il workflow GitHub oppure modifica Pubblica.
 3. Pubblica sul branch `main` (o `master`) in un repository dedicato, ad esempio `LolloPhoto-Android`. Non pubblicare credenziali, token o keystore.
 4. Apri GitHub → Repository → **Actions** → **Compila LolloPhoto APK**. Il workflow parte a ogni push su `main`/`master`. Puoi anche usare **Run workflow**.
@@ -20,7 +20,7 @@ Questa è una variante del pacchetto Android v0.1.0, con **workflow di compilazi
 
 ## Importante
 
-Nel progetto non sono inclusi `gradlew` e `gradle-wrapper.jar`: il workflow installa Gradle con `gradle/actions/setup-gradle`, quindi non dipende dal wrapper. Se Pubblica comprime i file in una sottocartella o carica soltanto lo ZIP senza estrarne il contenuto, GitHub Actions non troverà il progetto e **non avvierà la compilazione**.
+Ora il Wrapper è completo e contiene il JAR ufficiale verificato tramite SHA-256. Il workflow usa `bash ./gradlew` e non Gradle globale; se Pubblica comprime i sorgenti in una sottocartella, GitHub Actions non troverà il progetto e non avvierà la compilazione.
 
 Nessun APK è stato compilato né testato in questo ambiente. Se la prima esecuzione fallisce, apri la singola esecuzione in **Actions**, poi la sezione **Compila APK debug** e usa i messaggi di errore per correggere il progetto.
 
@@ -34,4 +34,7 @@ build.gradle.kts
 settings.gradle.kts
 gradle.properties
 gradle/wrapper/gradle-wrapper.properties
+gradle/wrapper/gradle-wrapper.jar
+gradlew
+gradlew.bat
 ```

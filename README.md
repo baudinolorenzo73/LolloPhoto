@@ -38,14 +38,14 @@ Questo pacchetto contiene un progetto **Android Studio reale**, sviluppato in Ko
 
 1. Installa Android Studio su Windows (compresi **Android SDK Platform 35** e **Build Tools**).
 2. Estrai lo ZIP e apri la cartella `LolloPhoto_Android_v0.1.0` come progetto Gradle.
-3. Se Android Studio richiede la distribuzione Gradle, usa la **versione 8.11.1** o esegui prima `Compila_APK_Windows.bat` per scaricarla.
+3. Il progetto include il **Gradle Wrapper 8.11.1** completo e verificato; Gradle verrà scaricato automaticamente al primo avvio.
 4. Usa **JDK 17 o JDK 21** nelle impostazioni Gradle.
 5. Esegui *Build > Build APK(s)*. Il risultato è `app/build/outputs/apk/debug/app-debug.apk`.
 6. Installa l'APK sul telefono e prova con una **cartella contenente copie** di 5–10 fotografie, prima della tua cartella principale.
 
 ### Metodo BAT
 
-Esegui `Compila_APK_Windows.bat`. Al primo avvio scarica Gradle ufficiale; servono Java nel PATH, Android SDK e Internet per la prima risoluzione delle dipendenze. Non serve avere un Gradle preinstallato. È uno script d'avvio personalizzato, **non** il Gradle Wrapper standard (il JAR del wrapper non è incluso).
+Esegui `Compila_APK_Windows.bat`. Usa `gradlew.bat` e il Gradle Wrapper ufficiale incluso. Servono JDK 17, Android SDK e Internet al primo avvio. Non serve installare Gradle separatamente.
 
 Se l'SDK non è rilevato, in Android Studio verifica *SDK Manager* o imposta `ANDROID_HOME` al percorso del tuo SDK, normalmente `%LOCALAPPDATA%\Android\Sdk`.
 
