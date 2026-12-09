@@ -2,6 +2,9 @@ package it.oltreilsentiero.lollophoto
 
 import android.app.Activity
 import android.app.AlertDialog
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.content.Intent
 import android.graphics.Color
 import android.graphics.Typeface
@@ -20,6 +23,7 @@ import android.widget.ProgressBar
 import android.widget.ScrollView
 import android.widget.SeekBar
 import android.widget.TextView
+import android.widget.Toast
 import androidx.documentfile.provider.DocumentFile
 import org.json.JSONObject
 import java.security.MessageDigest
@@ -41,6 +45,7 @@ class MainActivity : Activity() {
     private lateinit var labelTarget: TextView
     private lateinit var status: TextView
     private lateinit var logText: TextView
+    private val fullLog = StringBuilder()
     private lateinit var progress: ProgressBar
     private lateinit var qualityEdit: EditText
     private lateinit var qualitySeek: SeekBar
@@ -100,7 +105,7 @@ class MainActivity : Activity() {
         root.addView(content)
         setContentView(root)
         content.addView(text("LolloPhoto OPTIMIZER", 27f, teal, true))
-        content.addView(text("Oltre il Sentiero · Android 0.1.0", 12f, secondary))
+        content.addView(text("Oltre il Sentiero · Android 0.1.1", 12f, secondary))
         content.addView(text("Camminare. Osservare. Meravigliarsi.", 12f, orange))
         content.addView(text("ORIGINE — Foto originali", 12f, secondary, true))
         labelSource = text("Nessuna cartella selezionata", 13f)
@@ -159,6 +164,7 @@ class MainActivity : Activity() {
         status = text("Pronto. Le fotografie originali non vengono modificate dall'esportazione.", 13f, white)
         content.addView(status)
         content.addView(text("REGISTRO", 12f, teal, true))
+        content.addView(button("COPIA LOG", teal) { copyLog() })
         logText = text("", 12f, secondary)
         logText.setBackgroundColor(darkPanel)
         logText.setPadding(12, 12, 12, 12)
@@ -195,8 +201,21 @@ class MainActivity : Activity() {
     }
     private fun showStatus(s: String) = ui { status.text = s }
     private fun log(s: String) = ui {
+        if (fullLog.isNotEmpty()) fullLog.append('\n')
+        fullLog.append(s)
         val old = logText.text.toString()
         logText.text = (old + "\n" + s).takeLast(9000)
+    }
+    private fun copyLog() {
+        val entries = fullLog.toString()
+        if (entries.isBlank()) {
+            Toast.makeText(this, "Il registro è vuoto", Toast.LENGTH_SHORT).show()
+            return
+        }
+        val payload = "LolloPhoto Optimizer Android v0.1.1\nStato: ${status.text}\n\n$entries"
+        val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+        clipboard.setPrimaryClip(ClipData.newPlainText("Registro LolloPhoto", payload))
+        Toast.makeText(this, "Registro copiato negli appunti", Toast.LENGTH_SHORT).show()
     }
     private fun runTask(name: String, action: () -> Unit) {
         if (running) { showStatus("Operazione già in corso"); return }
